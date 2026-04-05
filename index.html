@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CATIA V5 — Cursos Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="logo-badge">⚙️</div>
+      <h1 class="hero-title">CATIA <span>V5</span></h1>
+      <p class="hero-sub">Cursos Online · Diseño 3D Profesional</p>
+      <p class="hero-desc">Domina el software de diseño industrial líder en la industria aeronáutica y automotriz</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Niveles</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-num">10</span><span class="stat-label">Cursos</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Online</span></div>
+      </div>
+    </div>
+    <div class="hero-lines"></div>
+  </header>
+
+  <!-- ADMIN PANEL -->
+  <div class="admin-toggle-wrap">
+    <button class="admin-toggle-btn" onclick="toggleAdmin()">
+      <span class="admin-icon">🔧</span> Panel de Administración
+    </button>
+  </div>
+
+  <div id="adminPanel" class="admin-panel hidden">
+    <div class="admin-inner">
+      <h2 class="admin-title">✏️ Agregar / Editar Curso</h2>
+      <div class="admin-form">
+        <div class="form-row">
+          <label>Nombre del curso</label>
+          <input type="text" id="f-name" placeholder="Ej: Diseño de Superficies Avanzadas" />
+        </div>
+        <div class="form-row">
+          <label>Nivel</label>
+          <select id="f-level">
+            <option value="basico">🟢 Básico</option>
+            <option value="intermedio">🟡 Intermedio</option>
+            <option value="avanzado">🔴 Avanzado</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Tipo / Descripción corta</label>
+          <input type="text" id="f-type" placeholder="Ej: Modelado 3D / Superficies NURBS" />
+        </div>
+        <div class="form-row">
+          <label>Contenidos (uno por línea)</label>
+          <textarea id="f-items" rows="4" placeholder="Ej:&#10;Introducción al ambiente CATIA&#10;Creación de sólidos básicos&#10;Operaciones booleanas"></textarea>
+        </div>
+        <div class="form-row">
+          <label>Precio (MXN $)</label>
+          <input type="number" id="f-price" placeholder="Ej: 1500" />
+        </div>
+        <div class="form-row">
+          <label>Número de WhatsApp (con código país, sin +)</label>
+          <input type="text" id="f-wa" placeholder="Ej: 522212345678" />
+        </div>
+        <div class="form-row hidden" id="edit-id-row">
+          <input type="hidden" id="f-edit-id" />
+        </div>
+        <div class="form-actions">
+          <button class="btn-save" onclick="saveCourse()">💾 Guardar Curso</button>
+          <button class="btn-cancel" onclick="cancelEdit()">✖ Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" data-level="todos" onclick="filterLevel('todos', this)">Todos</button>
+      <button class="tab tab-basico" data-level="basico" onclick="filterLevel('basico', this)">🟢 Básico</button>
+      <button class="tab tab-intermedio" data-level="intermedio" onclick="filterLevel('intermedio', this)">🟡 Intermedio</button>
+      <button class="tab tab-avanzado" data-level="avanzado" onclick="filterLevel('avanzado', this)">🔴 Avanzado</button>
+    </div>
+
+    <!-- SECTIONS -->
+    <section class="level-section" id="section-basico">
+      <div class="section-header basico">
+        <div class="section-icon">🟢</div>
+        <div>
+          <h2 class="section-title">Nivel Básico</h2>
+          <p class="section-sub">Fundamentos para iniciar en CATIA V5</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="grid-basico"></div>
+    </section>
+
+    <section class="level-section" id="section-intermedio">
+      <div class="section-header intermedio">
+        <div class="section-icon">🟡</div>
+        <div>
+          <h2 class="section-title">Nivel Intermedio</h2>
+          <p class="section-sub">Amplía tus capacidades de diseño</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="grid-intermedio"></div>
+    </section>
+
+    <section class="level-section" id="section-avanzado">
+      <div class="section-header avanzado">
+        <div class="section-icon">🔴</div>
+        <div>
+          <h2 class="section-title">Nivel Avanzado</h2>
+          <p class="section-sub">Domina técnicas profesionales de industria</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="grid-avanzado"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">⚙️ CATIA V5 Cursos</span>
+      <span class="footer-copy">© 2025 · Todos los derechos reservados</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
